@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=`, initial-scale=1.0">
+    <title>Flex and Grid</title>
+</head>
+
+<style>
+    .container{
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        flex-flow: row wrap;
+        column-gap: 20px;
+        height: 300px;
+        border: 2px solid darkgreen;
+    }
+
+    .item{
+        flex-basis: 200px;
+        text-align: center;
+        padding: 20px;
+        border: 1px solid black;
+        background-color: rgb(185, 238, 107);
+    }
+
+    .item2{
+        flex-basis: 100px;
+        flex-shrink: 1;
+    }
+    .item3{
+        flex-basis: 50px;
+        flex-shrink: 2;
+    }
+    .item4{
+        flex-grow: 3;
+    }
+
+    .grid_container{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        grid-template-rows: repeat(4,80px);
+        grid-template-areas: 
+        "area1 area1 area2"
+        "area1 area1 area2"
+        "area3 area3 area2"
+        "area4 area4 area4";
+        max-width: calc(100%-300px);
+    }
+
+    .grid_container div{
+         border: 0.5px solid rgb(125, 138, 7);
+    }
+
+    .grid_item1{
+        grid-area: area1;
+        background-color: aqua;
+    }
+
+    .grid_item2{
+        grid-area: area1;
+        background-color: aqua;
+    }
+
+    .grid_item3{
+        grid-area: area1;
+        background-color: aqua;
+    }
+
+    .grid_item4{
+        grid-area: area3;
+        background-color: aqua;
+    }
+
+    .grid_item5{
+        grid-area: area2;
+        background-color: aqua;
+    }
+
+    .grid_item6{
+        grid-area: area1;
+        background-color: aqua;
+    }
+
+    .grid_item7{
+        grid-area: area2;
+        background-color: aqua;
+    }
+
+    .grid_item8{
+        grid-area: area3;
+        background-color: aqua;
+    }
+
+    .grid_item9{
+        grid-area: area4;
+        background-color: aqua;
+    }
+
+    .grid2{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        grid-template-rows: repeat(4,100px);
+        
+        border: 1px solid black;
+    }
+
+    .grid{
+        border: 1px solid  black;
+        background-color: cadetblue;
+    }
+
+    @media screen and (max-width:750px) {
+        .grid2{
+            grid-template-columns: repeat(2,1fr);
+            grid-template-rows: repeat(6,100px);
+        }
+    }
+
+    @media screen and (max-width:450px) {
+        .grid2{
+            grid-template-columns: repeat(1,1fr);
+            grid-template-rows: repeat(6,100px);
+        }
+    }
+
+</style>
+<body>
+    <h1>Flex and its properties</h1>
+    <div class="container">
+        <h5>Flex items aligned at end of the flex</h5>
+        <div class="item item1">Flex-basis</div>
+        <div class="item item2">Shrink </div>
+        <div class="item item3">Shrink</div>
+        <div class="item item4">Flex-grow</div>
+    </div>
+
+    <h1>Grid and its properties</h1>
+    <div class="grid_container">
+        <div class="grid_item1"></div>
+        <div class="grid_item2"></div>
+        <div class="grid_item3"></div>
+        <div class="grid_item4"></div>
+        <div class="grid_item5"></div>
+        <div class="grid_item6"></div>
+        <div class="grid_item7"></div>
+        <div class="grid_item8"></div>
+        <div class="grid_item9"></div>
+    </div>
+
+    <br>
+    <br>
+
+    <h1>Media query applied grid</h1>
+    <div class="grid2">
+        <div class="grid"></div>
+        <div class="grid"></div>
+        <div class="grid"></div>
+        <div class="grid"></div>
+        <div class="grid"></div>
+        <div class="grid"></div>
+        <div class="grid"></div>
+        <div class="grid"></div>
+        <div class="grid"></div>
+    </div>
+</body>
+</html>
